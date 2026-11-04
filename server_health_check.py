@@ -6,3 +6,22 @@ def check_memory_usage(memory_usage):
 
 def check_disk_usage(disk_usage):
     return disk_usage > 90
+
+server = {
+    "name": "web01",
+    "cpu": 85,
+    "memory": 72,
+    "disk": 91
+}
+
+
+cpu_alert = check_cpu_usage(server["cpu"])
+memory_alert = check_memory_usage(server["memory"])
+disk_alert = check_disk_usage(server["disk"])
+
+if cpu_alert:
+    print("WARNING: High CPU usage!")
+if memory_alert:
+    print("WARNING: High memory usage!")
+if disk_alert:
+    print("WARNING: High disk usage!")
