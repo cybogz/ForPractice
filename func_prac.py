@@ -15,4 +15,7 @@ cpu_readings = [75, 85, 90, 65, 80,]
 average_cpu = calculate_average(cpu_readings)
 cpu_alert = check_cpu_usage(average_cpu)
 
-print(cpu_alert)
+if cpu_alert:
+    print("WARNING: High CPU usage!")
+else:
+    print("CPU usage is normal")
