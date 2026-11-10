@@ -7,18 +7,6 @@ def check_memory_usage(memory_usage):
 def check_disk_usage(disk_usage):
     return disk_usage > 90
 
-def generate_health_report(server):
-    cpu_alert = check_cpu_usage(server["cpu"])
-    memory_alert = check_memory_usage(server["memory"])
-    disk_alert = check_disk_usage(server["disk"])
-
-    print(f"Health Report: {server['name']}")
-    
-    if not cpu_alert and not memory_alert and not disk_alert:
-        print("Server status: HEALTHY")
-    else:
-        print("Server status: WARNING")
-
 def analyze_server(server):
     cpu_alert = check_cpu_usage(server["cpu"])
     memory_alert = check_memory_usage(server["memory"])
