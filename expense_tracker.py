@@ -37,5 +37,9 @@ for expense in expenses:
     else:
         category_totals[category] = expense['amount']
 
-print(category_totals)
-print(f"Total Spending: ${total_spending:.2f}")
+print("\nCategory Spending: ")
+for category, total in category_totals.items():
+    print(f"{category}: ${total:.2f}")
+
+
+print(f"\nTotal Spending: ${total_spending:.2f}")
