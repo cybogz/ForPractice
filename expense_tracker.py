@@ -10,6 +10,12 @@ another_expense = {
     "category": "Transportation"
 }
 
+third_expense = {
+    "description": "Coffee",
+    "amount": 5.00,
+    "category": "Food"
+}
+
 category_totals = {}
 
 expenses = []
@@ -17,10 +23,19 @@ total_spending = 0
 
 expenses.append(my_expenses)
 expenses.append(another_expense)
+expenses.append(third_expense)
 
 for expense in expenses:
     print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
 
     total_spending += expense['amount']
 
+    category = expense['category']
+
+    if category in category_totals:
+        category_totals[category] += expense['amount']
+    else:
+        category_totals[category] = expense['amount']
+
+print(category_totals)
 print(f"Total Spending: ${total_spending:.2f}")
