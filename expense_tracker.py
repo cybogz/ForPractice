@@ -1,3 +1,8 @@
+def add_expenses():
+    description = input("Enter description: ")
+    amount = input("Enter amount: ")
+    category = input("Enter category: ")
+
 my_expenses = {
     "description": "Lunch",
     "amount": 14.50,
