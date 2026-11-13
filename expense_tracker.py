@@ -3,32 +3,27 @@ def add_expenses():
     amount = input("Enter amount: ")
     category = input("Enter category: ")
 
-my_expenses = {
-    "description": "Lunch",
-    "amount": 14.50,
-    "category": "Food"
-}
+    amount = float(amount)
 
-another_expense = {
-    "description": "Gas",
-    "amount": 45.00,
-    "category": "Transportation"
-}
+    expense = {
+        "description": description,
+        "amount": amount,
+        "category": category
+    }
 
-third_expense = {
-    "description": "Coffee",
-    "amount": 5.00,
-    "category": "Food"
-}
+    return expense
 
 category_totals = {}
-
+continue_adding = "yes"
 expenses = []
 total_spending = 0
 
-expenses.append(my_expenses)
-expenses.append(another_expense)
-expenses.append(third_expense)
+while continue_adding == "yes":
+    
+    my_expense = add_expenses()
+    expenses.append(my_expense)
+    continue_adding = input("Would you like to add a new expense? (yes/no): ")
+
 
 for expense in expenses:
     print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
