@@ -27,7 +27,13 @@ while continue_adding == "yes":
     
     my_expense = add_expenses()
     expenses.append(my_expense)
-    continue_adding = input("Would you like to add a new expense? (yes/no): ").lower()
+    
+    while True:
+        continue_adding = input("Would you like to add a new expense? (yes/no): ").lower()
+        if continue_adding == "yes" or continue_adding == "no":
+            break
+        else:
+            print("Invalid input. Please enter yes or no")
 
 
 for expense in expenses:
