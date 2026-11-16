@@ -1,9 +1,14 @@
 def add_expenses():
     description = input("Enter description: ")
-    amount = input("Enter amount: ")
     category = input("Enter category: ")
-
-    amount = float(amount)
+    
+    while True:
+        try:
+            amount = float(input("Enter amount: "))
+            break
+        except ValueError:
+            print("Invalid amount. Please enter a number")
+           
 
     expense = {
         "description": description,
@@ -22,7 +27,7 @@ while continue_adding == "yes":
     
     my_expense = add_expenses()
     expenses.append(my_expense)
-    continue_adding = input("Would you like to add a new expense? (yes/no): ")
+    continue_adding = input("Would you like to add a new expense? (yes/no): ").lower()
 
 
 for expense in expenses:
