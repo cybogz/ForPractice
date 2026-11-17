@@ -18,10 +18,35 @@ def add_expenses():
 
     return expense
 
-category_totals = {}
+def calculate_total(expenses):
+    total_spending = 0
+
+    for expense in expenses:
+        total_spending += expense['amount']
+
+    return total_spending
+
+def calculate_by_category(expenses):
+    category_totals = {}
+
+    for expense in expenses:
+        category = expense['category']
+
+        if category in category_totals:
+            category_totals[category] += expense['amount']
+        else:
+            category_totals[category] = expense['amount']
+    return category_totals
+
+def display_expenses(expenses):
+    
+    for expense in expenses:
+        print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
+
+
 continue_adding = "yes"
 expenses = []
-total_spending = 0
+
 
 while continue_adding == "yes":
     
@@ -29,28 +54,19 @@ while continue_adding == "yes":
     expenses.append(my_expense)
     
     while True:
-        continue_adding = input("Would you like to add a new expense? (yes/no): ").lower()
+        continue_adding = input("\nWould you like to add a new expense? (yes/no): ").lower()
+      
         if continue_adding == "yes" or continue_adding == "no":
             break
         else:
             print("Invalid input. Please enter yes or no")
 
-
-for expense in expenses:
-    print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
-
-    total_spending += expense['amount']
-
-    category = expense['category']
-
-    if category in category_totals:
-        category_totals[category] += expense['amount']
-    else:
-        category_totals[category] = expense['amount']
+total_spending = calculate_total(expenses)
+category_totals = calculate_by_category(expenses)
+display_expenses(expenses)
 
 print("\nCategory Spending: ")
 for category, total in category_totals.items():
     print(f"{category}: ${total:.2f}")
-
 
 print(f"\nTotal Spending: ${total_spending:.2f}")
