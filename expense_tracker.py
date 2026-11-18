@@ -1,11 +1,16 @@
 def add_expenses():
+    """Collects and validates expense information"""
+    
     description = input("Enter description: ")
     category = input("Enter category: ")
     
     while True:
         try:
             amount = float(input("Enter amount: "))
-            break
+            if amount > 0:
+                break
+            else:
+                print("Please enter a positive number")
         except ValueError:
             print("Invalid amount. Please enter a number")
            
@@ -19,6 +24,8 @@ def add_expenses():
     return expense
 
 def calculate_total(expenses):
+    """Calculates overall spending"""
+    
     total_spending = 0
 
     for expense in expenses:
@@ -27,6 +34,8 @@ def calculate_total(expenses):
     return total_spending
 
 def calculate_by_category(expenses):
+    """Groups spending by category"""
+    
     category_totals = {}
 
     for expense in expenses:
@@ -39,6 +48,7 @@ def calculate_by_category(expenses):
     return category_totals
 
 def display_expenses(expenses):
+    """Displats individual expenses"""
     
     for expense in expenses:
         print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
