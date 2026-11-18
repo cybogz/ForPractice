@@ -5,8 +5,10 @@ def add_expenses():
     category = input("Enter category: ")
     
     while True:
+        
         try:
             amount = float(input("Enter amount: "))
+            
             if amount > 0:
                 break
             else:
@@ -14,7 +16,6 @@ def add_expenses():
         except ValueError:
             print("Invalid amount. Please enter a number")
            
-
     expense = {
         "description": description,
         "amount": amount,
@@ -48,7 +49,7 @@ def calculate_by_category(expenses):
     return category_totals
 
 def display_expenses(expenses):
-    """Displats individual expenses"""
+    """Displays individual expenses"""
     
     for expense in expenses:
         print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
