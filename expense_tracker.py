@@ -1,3 +1,5 @@
+import json
+
 def add_expenses():
     """Collects and validates expense information"""
     
@@ -54,10 +56,31 @@ def display_expenses(expenses):
     for expense in expenses:
         print(f"{expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
 
+def save_expenses(expenses):
+    """Saves expenses to a json file"""
+    
+    filename = "expenses.json"
+
+    with open(filename, "w") as file: 
+        json.dump(expenses, file, indent=4)
+
+def load_expenses():
+    """Loads expenses. If expenses list doesnt exist it creates it """
+    
+    filename = "expenses.json"
+
+    try:
+        with open(filename, "r") as file:
+            expenses = json.load(file)
+    except FileNotFoundError:
+        expenses = []
+
+    return expenses
+
 def main():
 
     continue_adding = "yes"
-    expenses = []
+    expenses = load_expenses()
 
     while continue_adding == "yes":
         
@@ -71,6 +94,8 @@ def main():
                 break
             else:
                 print("Invalid input. Please enter yes or no")
+
+    save_expenses(expenses)
 
     total_spending = calculate_total(expenses)
     category_totals = calculate_by_category(expenses)
