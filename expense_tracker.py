@@ -73,14 +73,18 @@ def load_expenses():
         with open(filename, "r") as file:
             expenses = json.load(file)
     except FileNotFoundError:
-        expenses = []
+        return [], True #we want to return and empty list if there is no json file
+    
+    except json.JSONDecodeError:
+        print("The JSON file contains invalid data. We will start with an empty list")
+        return [], False
 
-    return expenses
+    return expenses, True
 
 def main():
 
     continue_adding = "yes"
-    expenses = load_expenses()
+    expenses, load_success = load_expenses()
 
     while continue_adding == "yes":
         
