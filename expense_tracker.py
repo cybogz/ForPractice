@@ -99,7 +99,10 @@ def main():
             else:
                 print("Invalid input. Please enter yes or no")
 
-    save_expenses(expenses)
+    if load_success:
+        save_expenses(expenses)
+    else: #will let you know you have a corrupted json file and start with an empty list but will not save
+        print("Your JSON file has invalid data and will start with a new list")
 
     total_spending = calculate_total(expenses)
     category_totals = calculate_by_category(expenses)
@@ -111,5 +114,6 @@ def main():
 
     print(f"\nTotal Spending: ${total_spending:.2f}")
 
-if __name__ == "__main__":
+
+if __name__ == "__main__":   #makes sure that all the functions only run when we execute main
     main()
