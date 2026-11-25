@@ -1,4 +1,5 @@
 import json
+import argparse
 
 def add_expenses():
     """Collects and validates expense information"""
@@ -80,3 +81,15 @@ def load_expenses():
         return [], False
 
     return expenses, True
+
+def parse_arguments():
+    """Command line argument parser"""
+    
+    parser = argparse.ArgumentParser(description= "Personal Expense Tracker - Manage and review your expenses") #creates the parser
+
+    parser.add_argument("--add", action="store_true", help="Add a new expense")
+    parser.add_argument("--report", action="store_true", help="Display a report of your expenses")
+
+    args = parser.parse_args() #reads command-line arguments and stores them in args
+
+    return args

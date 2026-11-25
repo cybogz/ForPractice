@@ -1,7 +1,10 @@
 import expense_functions
 
+
 def main():
 
+    args = expense_functions.parse_arguments()
+    
     continue_adding = "yes"
     expenses, load_success = expense_functions.load_expenses()
 
