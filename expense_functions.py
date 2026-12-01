@@ -93,3 +93,13 @@ def parse_arguments():
     args = parser.parse_args() #reads command-line arguments and stores them in args
 
     return args
+
+def delete_expense(expenses):
+
+    for index, expense in enumerate(expenses):
+        print(f"{index + 1}. {expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
+
+    try:
+        selection = int(input("Please enter the number of the expense you want deleted: "))
+    except ValueError:
+        print("Please enter a valid number in the list")
