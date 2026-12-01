@@ -4,6 +4,10 @@ import expense_functions
 def main():
 
     args = expense_functions.parse_arguments()
+
+    if not (args.add or args.report):
+        print("Please specify an action. Use --help to see available commands.")
+        return #end the program immediately after
     
     continue_adding = "yes"
     expenses, load_success = expense_functions.load_expenses()
