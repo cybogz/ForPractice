@@ -103,3 +103,10 @@ def delete_expense(expenses):
         selection = int(input("Please enter the number of the expense you want deleted: "))
     except ValueError:
         print("Please enter a valid number in the list")
+
+    if selection > 0 and selection <= len(expenses):
+
+        expense_index = selection - 1 # Getting the 0 based index
+        removed_expense = expenses.pop(expense_index) # deletes the selected index (removes the selected dictionary entery)
+
+        print(f"{removed_expense['description']} has been successfully deleted!")
