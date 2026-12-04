@@ -96,6 +96,10 @@ def parse_arguments():
 
 def delete_expense(expenses):
 
+    if not expenses:
+        print("There are no expenses to delete")
+        return
+    
     for index, expense in enumerate(expenses):
         print(f"{index + 1}. {expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
 
