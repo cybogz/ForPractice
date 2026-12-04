@@ -99,14 +99,21 @@ def delete_expense(expenses):
     for index, expense in enumerate(expenses):
         print(f"{index + 1}. {expense['description']} - ${expense['amount']:.2f} - {expense['category']}")
 
-    try:
-        selection = int(input("Please enter the number of the expense you want deleted: "))
-    except ValueError:
-        print("Please enter a valid number in the list")
+    while True:
+        try:
+            selection = int(input("Please enter the number of the expense you want deleted: "))
+            
+            if selection > 0 and selection <= len(expenses):
+            
+                expense_index = selection - 1 # Getting the 0 based index
+                removed_expense = expenses.pop(expense_index) # deletes the selected index (removes the selected dictionary entery)
+        
+                print(f"{removed_expense['description']} has been successfully deleted!")
+                
+                break
+            else:
+                print("Invalid selection. Please choose a number from the list")
+        except ValueError:
+            print("Please enter a valid number in the list")
 
-    if selection > 0 and selection <= len(expenses):
-
-        expense_index = selection - 1 # Getting the 0 based index
-        removed_expense = expenses.pop(expense_index) # deletes the selected index (removes the selected dictionary entery)
-
-        print(f"{removed_expense['description']} has been successfully deleted!")
+    
