@@ -89,13 +89,15 @@ def parse_arguments():
 
     parser.add_argument("--add", action="store_true", help="Add a new expense")
     parser.add_argument("--report", action="store_true", help="Display a report of your expenses")
+    parser.add_argument("--delete", action="store_true", help="Deletes an existing expense from the list")
 
     args = parser.parse_args() #reads command-line arguments and stores them in args
 
     return args
 
 def delete_expense(expenses):
-
+    """Deletes an expense from the list"""
+    
     if not expenses:
         print("There are no expenses to delete")
         return

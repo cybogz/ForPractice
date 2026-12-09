@@ -5,7 +5,7 @@ def main():
 
     args = expense_functions.parse_arguments()
 
-    if not (args.add or args.report):
+    if not (args.add or args.report or args.delete):
         print("Please specify an action. Use --help to see available commands.")
         return #end the program immediately after
     
@@ -26,11 +26,15 @@ def main():
                 else:
                     print("Invalid input. Please enter yes or no")
 
+    if args.delete:
+        expense_functions.delete_expense(expenses)
+    
+    if args.add or args.delete:
         if load_success:
             expense_functions.save_expenses(expenses)
         else: #will let you know you have a corrupted json file and start with an empty list but will not save
             print("Your JSON file has invalid data and will start with a new list")
-
+    
     if args.report:
         total_spending = expense_functions.calculate_total(expenses)
         category_totals = expense_functions.calculate_by_category(expenses)
