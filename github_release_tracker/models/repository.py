@@ -11,3 +11,11 @@ class Repository:
     def get_full_name(self):
         full_name = self.owner + "/" + self.name
         return full_name
+
+    def update_url(self, new_url):
+        
+        if new_url:
+            self.url = new_url
+        else:
+            print("The url entry is empty and will not be updated")
+        
