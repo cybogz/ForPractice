@@ -16,3 +16,9 @@ docker.update_url("https://github.com/cy/cy")
 ansible.update_url("https://github.com/ansible/ansible2")
 docker.display_info()
 ansible.display_info()
+
+docker_info = docker.get_repository_info()
+
+print(docker_info)
+print(docker_info["name"])
+print(docker_info["url"])

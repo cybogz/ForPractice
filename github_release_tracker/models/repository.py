@@ -1,21 +1,30 @@
 class Repository:
 
-    def __init__(self, name, owner, url):
+    def __init__(self, name, owner, url) -> None:
         self.name = name
         self.owner = owner
         self.url = url
 
-    def display_info(self):
+    def display_info(self) -> None:
         print(f"{self.name}, {self.owner}, {self.url}")
 
-    def get_full_name(self):
+    def get_full_name(self) -> str:
         full_name = self.owner + "/" + self.name
         return full_name
 
-    def update_url(self, new_url):
+    def update_url(self, new_url: str) -> None:
         
         if new_url:
             self.url = new_url
         else:
             print("The url entry is empty and will not be updated")
         
+    def get_repository_info(self) -> dict:
+
+        repository_info = {
+            "name": self.name,
+            "owner": self.owner,
+            "url": self.url
+        }
+
+        return repository_info
