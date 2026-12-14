@@ -1,6 +1,7 @@
 class Repository:
-
-    def __init__(self, name, owner, url) -> None:
+    """Represents a GitHub repository"""
+    
+    def __init__(self, name: str, owner: str, url: str) -> None:
         self.name = name
         self.owner = owner
         self.url = url
