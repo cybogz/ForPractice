@@ -20,7 +20,7 @@ class Repository:
         else:
             print("The url entry is empty and will not be updated")
         
-    def get_repository_info(self) -> dict:
+    def get_repository_info(self) -> dict[str, str]:
 
         repository_info = {
             "name": self.name,
