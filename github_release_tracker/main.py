@@ -1,6 +1,12 @@
 from models.repository import Repository
 from models.release import Release
 
+def display_releases(repository_release):
+
+    for release in repository_release:
+        print(release.get_release_info())
+
+
 docker = Repository("Docker", "moby", "https://github.com/moby/moby")
 ansible = Repository("Ansible", "ansible", "https://github.com/ansible/ansible")
 
@@ -10,25 +16,16 @@ docker_release_27_4 = Release("v27.4.0", "Docker Engine 27.4.0", "2025-11-15", "
 
 docker_releases = [docker_release_28_0, docker_release_27_5, docker_release_27_4]
 
-#print(docker.name)
-#print(ansible.name)
+ansible_release_2_18 = Release("v2.18.0", "Ansible 2.18.0", "2025-11-20", "https://github.com/ansible/ansible/releases/tag/v2.18.0", ansible)
+ansible_release_2_17 = Release("v2.17.0", "Ansible 2.17.0", "2025-09-15", "https://github.com/ansible/ansible/releases/tag/v2.17.0", ansible)
 
-#docker.display_info()
-#ansible.display_info()
-
-#print(docker.get_full_name())
-#print(ansible.get_full_name())
+ansible_releases = [ansible_release_2_18, ansible_release_2_17]
 
 docker.update_url("https://github.com/cy/cy")
 ansible.update_url("https://github.com/ansible/ansible2")
-#docker.display_info()
-#ansible.display_info()
+
 
 docker_info = docker.get_repository_info()
 
-#print(docker_info)
-#print(docker_info["name"])
-#print(docker_info["url"])
-
-for docker_release in docker_releases:
-    print(docker_release.get_release_info())
+display_releases(docker_releases)
+display_releases(ansible_releases)
