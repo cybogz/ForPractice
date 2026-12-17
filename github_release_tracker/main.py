@@ -1,7 +1,7 @@
 from models.repository import Repository
 from models.release import Release
 
-def display_releases(repository_release):
+def display_releases(repository_release: list[Release]) -> None:
 
     for release in repository_release:
         print(release.get_release_info())
