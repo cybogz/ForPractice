@@ -5,6 +5,7 @@ class Repository:
         self.name = name
         self.owner = owner
         self.url = url
+        self.releases = []
 
     def display_info(self) -> None:
         print(f"{self.name}, {self.owner}, {self.url}")
@@ -29,3 +30,12 @@ class Repository:
         }
 
         return repository_info
+
+    def add_release(self, release_info) -> None:
+
+        self.releases.append(release_info)
+
+    def display_releases(self) -> None:
+
+        for release in self.releases:
+            print(release.get_release_info())
