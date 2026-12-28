@@ -23,20 +23,8 @@ ansible.add_release(ansible_release_2_17)
 docker.update_url("https://github.com/cy/cy")
 ansible.update_url("https://github.com/ansible/ansible2")
 
-
-docker_info = docker.get_repository_info()
-
-#display_releases(docker_releases)
-#display_releases(ansible_releases)
-
 tracker.add_repository(docker)
 tracker.add_repository(ansible)
 
-#tracker.display_repositories()
-
-#print(docker.releases)
-#print(ansible.releases)
-
-docker.display_releases()
-ansible.display_releases()
+tracker.display_all_releases()
 

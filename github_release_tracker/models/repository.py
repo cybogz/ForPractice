@@ -1,3 +1,8 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from models.release import Release
+
 class Repository:
     """Represents a GitHub repository"""
     
@@ -5,7 +10,7 @@ class Repository:
         self.name = name
         self.owner = owner
         self.url = url
-        self.releases = []
+        self.releases: list[Release] = []
 
     def display_info(self) -> None:
         print(f"{self.name}, {self.owner}, {self.url}")
@@ -31,9 +36,9 @@ class Repository:
 
         return repository_info
 
-    def add_release(self, release_info) -> None:
+    def add_release(self, release: "Release") -> None:
 
-        self.releases.append(release_info)
+        self.releases.append(release)
 
     def display_releases(self) -> None:
 

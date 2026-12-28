@@ -14,3 +14,8 @@ class ReleaseTracker:
 
         for repository in self.repositories:
             repository.display_info()
+
+    def  display_all_releases(self) -> None:
+
+        for repository in self.repositories:
+            repository.display_releases()
